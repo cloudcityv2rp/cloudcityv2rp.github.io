@@ -111,3 +111,5 @@ footer{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:
 .role.user{text-transform:none;letter-spacing:.02em;font-size:12px;min-width:0;overflow-wrap:anywhere}
 .foot .flip{flex:none}
 .flip:focus-visible,.links a:focus-visible,.cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:670px){.card{width:100%;max-width:400px;margin-inline:auto}}
+@media (max-width:780px){.avatar{width:74px;height:74px}}
