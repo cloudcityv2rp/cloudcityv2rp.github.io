@@ -39,7 +39,8 @@
    page link, like  cloudcityv2rp.github.io/#mjheart
    ===================================================================== */
 
-window.DISCORD = "https://discord.gg/jAxzkJy3FX";
+// Where the Apply button goes: the ticket channel (you have to be in the Discord)
+window.DISCORD = "https://discord.com/channels/1540323062736486442/1540423842462171217";
 
 // How many cards to show in total. Empty spots show as "Slot open".
 window.TOTAL_SLOTS = 8;

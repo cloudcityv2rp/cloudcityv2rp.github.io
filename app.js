@@ -14,7 +14,7 @@
     const top = right => `<div class="topline"><span>CCV2 · ${num(i)}</span><span${c && c.gold ? ' class="rarity"' : ''}>${right}</span></div>`;
     if (!c) return `<article class="card open"><div class="inner">
       <div class="face front">${top('Open')}
-        <div class="portrait"><span class="mono">?</span></div>
+        <div class="portrait"><img src="images/logo.webp" alt=""></div>
         <div class="nameplate"><h3 class="handle" style="margin:0">Slot open</h3><div class="char">Apply to be a Cloud City creator</div></div>
         <div class="foot"><span class="role">Unclaimed</span>${flip('Flip', 'Flip open slot ' + (i + 1))}</div>
       </div>
