@@ -15,13 +15,13 @@
     if (!c) return `<article class="card open"><div class="inner">
       <div class="face front">${top('Open')}
         <div class="portrait"><span class="mono">?</span></div>
-        <div class="nameplate"><h3 class="handle" style="margin:0">Slot open</h3><div class="char">This card is waiting for a creator</div></div>
+        <div class="nameplate"><h3 class="handle" style="margin:0">Slot open</h3><div class="char">Apply to be a Cloud City creator</div></div>
         <div class="foot"><span class="role">Unclaimed</span>${flip('Flip', 'Flip open slot ' + (i + 1))}</div>
       </div>
       <div class="face back">${top('Open')}
         <h3>This could be you</h3>
-        <p class="bio">Make content in Cloud City V2 RP? Join the creator program and this spot can have your name on it.</p>
-        <div class="backfoot"><div class="links"><a href="#join">How to join</a></div>${flip('Flip back', 'Flip open slot ' + (i + 1) + ' back')}</div>
+        <p class="bio">This spot is for an approved creator. If you make Cloud City content, apply to the creator program.</p>
+        <div class="backfoot"><div class="links"><a href="#apply">How to apply</a></div>${flip('Flip back', 'Flip open slot ' + (i + 1) + ' back')}</div>
       </div></div></article>`;
     const tier = c.gold ? '★ Gold' : 'Creator';
     const letters = esc(slug(c.handle).slice(0, 2).toUpperCase() || '?');

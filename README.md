@@ -8,3 +8,5 @@ The creator cards for Cloud City V2 RP. The character is on the front and the cr
 3. Fill in the words between the quote marks. Leave anything you don't have as `""`.
 
 Only list groups and jobs that are already public in the city.
+
+Only add creators whose application staff approved.
