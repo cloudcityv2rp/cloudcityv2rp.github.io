@@ -202,3 +202,4 @@ main{display:flex;flex-direction:column;gap:64px}
 .groupmore{margin:20px 0 0;color:var(--muted)}
 .who h3{font-size:clamp(18px,5.4vw,22px)}
 @media (max-width:820px){.group{grid-template-columns:1fr}.group>img{aspect-ratio:3/2}.groupbody{padding:22px}}
+@media (max-width:400px){.stats div{grid-template-columns:76px 1fr}.stats{gap:4px}.stats div{padding-top:4px}.avatar{width:62px;height:62px}}

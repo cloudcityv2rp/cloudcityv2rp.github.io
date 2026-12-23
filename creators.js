@@ -118,7 +118,7 @@ window.CREATORS = [
       job: "Owner of Wednesdays",
       police: "",
       ems: "",
-      mc: "Loyal Bloodline MC",
+      mc: "Loyal Bloodline MC, Member and soon-to-be First Lady",
       gang: "",
       hangout: "Wednesdays",
       alsoPlays: [ ["Margo Blake", "real estate"], ["Scarlet Rae Delacroix", "police"] ],
