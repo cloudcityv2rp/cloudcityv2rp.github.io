@@ -70,4 +70,44 @@ window.CREATORS = [
       ]
     },
 
+    {
+      character: 'Nico "Cowboy" Morales',
+      characterImage: "images/thedadtrainer-character.jpg",
+      job: "",
+      police: "",
+      ems: "",
+      mc: "Loyal Bloodline MC, Prospect",
+      gang: "",
+      hangout: "",
+      alsoPlays: [],
+
+      handle: "thedadtrainer",
+      creatorImage: "images/thedadtrainer-creator.jpg",
+      bio: "Chicago roots. Puerto Rican blood. Cowboy soul. Nico came to Cloud City to make a name for himself and reconnect with family. He loves motorcycles, street racing and meeting new people, and loyalty goes a long way with him.",
+      schedule: "",
+      platform: "Twitch",
+      gold: false,
+      links: [ ["Twitch", "https://www.twitch.tv/thedadtrainer"] ]
+    },
+
+    {
+      character: "Bobby Johnson",
+      characterImage: "images/40yrgamers-character.jpg",
+      job: "",
+      police: "",
+      ems: "",
+      mc: "Loyal Bloodline MC, War Dog",
+      gang: "",
+      hangout: "",
+      alsoPlays: [],
+
+      handle: "40yrgamers",
+      creatorImage: "images/40yrgamers-creator.jpg",
+      bio: "Bobby believes loyalty isn't something you talk about, it's something you prove. He lives by his own code, he's good with his hands, and he wants to open his own mechanic shop in the city.",
+      schedule: "",
+      platform: "Twitch",
+      gold: false,
+      links: [ ["Twitch", "https://www.twitch.tv/40yrgamers"] ]
+    },
+
 ];
