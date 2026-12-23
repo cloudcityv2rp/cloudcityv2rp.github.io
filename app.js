@@ -23,10 +23,15 @@
         <p class="bio">This spot is for an approved creator. If you make Cloud City content, apply to the creator program.</p>
         <div class="backfoot"><div class="links"><a href="#apply">How to apply</a></div>${flip('Flip back', 'Flip open slot ' + (i + 1) + ' back')}</div>
       </div></div></article>`;
-    const tier = c.gold ? '★ Gold' : 'Creator';
+    const tier = (c.gold ? '★ ' : '') + esc(c.title || 'Creator');
     const letters = esc(slug(c.handle).slice(0, 2).toUpperCase() || '?');
-    const art = c.characterImage ? `<img src="${esc(c.characterImage)}" alt="${esc(c.character)}">`
-      : `<span class="mono">${esc(slug(c.character || c.handle).slice(0, 2).toUpperCase() || '?')}</span><span class="stripe"></span>`;
+    const pics = [].concat(c.characterImage || []);
+    const art = pics.length
+      ? pics.map((p, n) => `<img src="${esc(p)}" alt="${esc(c.character)}${pics.length > 1 ? ', picture ' + (n + 1) : ''}"${n ? ' hidden' : ''}>`).join('') +
+        (pics.length > 1 ? `<button type="button" class="nav prev" data-step="-1" aria-label="Previous picture">‹</button><button type="button" class="nav next" data-step="1" aria-label="Next picture">›</button><span class="dots" aria-hidden="true">${pics.map((_, n) => `<i${n ? '' : ' class="on"'}></i>`).join('')}</span>` : '')
+      : `<span class="mono">${esc((c.character || c.handle).split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase())}</span><span class="stripe"></span>`;
+    const text = t => Array.isArray(t) ? `<p>${esc(t[0])}</p><ul>${t.slice(1).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(t)}</p>`;
+    const both = c.bio && c.story;
     const face = c.creatorImage ? `<img src="${esc(c.creatorImage)}" alt="${esc(c.handle)}">` : `<span>${letters}</span>`;
     const links = (c.links || []).map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('');
     const also = (c.alsoPlays || []).map(([name, job]) => job ? `${name} (${job})` : name).join(', ');
@@ -39,8 +44,13 @@
       </div>
       <div class="face back">${top(tier)}
         <div class="who"><div class="avatar">${face}</div><div><h3>${esc(c.handle)}</h3><div class="char">${c.character ? 'plays ' + esc(c.character) : ''}</div></div></div>
-        ${c.bio ? `<p class="bio">${esc(c.bio)}</p>` : ''}
-        <dl class="stats">${stat('Job', c.job)}${stat('Police', c.police)}${stat('EMS', c.ems)}${stat('MC', c.mc)}${stat('Gang', c.gang)}${stat('Hangout', c.hangout)}${stat('Also plays', also)}${stat('Live', c.schedule)}</dl>
+        ${both ? `<div class="tabs"><button type="button" class="tab" data-show="bio" aria-pressed="true">${esc(c.creatorName || c.handle)}</button><button type="button" class="tab" data-show="story" aria-pressed="false">${esc(c.character.split(' ')[0])}</button></div>` : ''}
+        <div class="read" tabindex="0">
+        ${c.bio ? `<div class="bio" data-part="bio">${text(c.bio)}</div>` : ''}
+        ${c.story ? `<div class="bio" data-part="story"${both ? ' hidden' : ''}>${text(c.story)}</div>` : ''}
+        ${!c.bio && !c.story ? '<div class="bio"><p>Full card coming soon.</p></div>' : ''}
+        <dl class="stats"${both ? ' data-part="story" hidden' : ''}>${stat('Job', c.job)}${stat('Police', c.police)}${stat('EMS', c.ems)}${stat('MC', c.mc)}${stat('Gang', c.gang)}${stat('Hangout', c.hangout)}${stat('Also plays', also)}${stat('Live', c.schedule)}</dl>
+        </div>
         <div class="backfoot"><div class="links">${links}</div>${flip('Flip back', 'Flip ' + who + "'s card back")}</div>
       </div></div></article>`;
   }
@@ -59,6 +69,20 @@
   grid.addEventListener('click', e => {
     const card = e.target.closest('.card');
     if (!card || e.target.closest('a')) return;
+    const nav = e.target.closest('.nav');
+    if (nav) {
+      const pics = [...card.querySelectorAll('.portrait img')], dots = [...card.querySelectorAll('.dots i')];
+      const at = (pics.findIndex(p => !p.hidden) + Number(nav.dataset.step) + pics.length) % pics.length;
+      pics.forEach((p, n) => { p.hidden = n !== at; dots[n].classList.toggle('on', n === at); });
+      return;
+    }
+    const tab = e.target.closest('.tab');
+    if (tab) {
+      card.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', t === tab));
+      card.querySelectorAll('[data-part]').forEach(p => { p.hidden = p.dataset.part !== tab.dataset.show; });
+      card.querySelector('.read').scrollTop = 0;
+      return;
+    }
     const on = !card.classList.contains('flipped');
     const byButton = e.target.closest('.flip');
     setFlip(card, on);
