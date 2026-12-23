@@ -93,7 +93,7 @@ window.CREATORS = [
       title: "Owner & Developer",
       character: "Lee Nover",
       characterImage: "images/itstysonb-character.jpg",
-      job: "",
+      job: "Owner of Pho King Pho, works at LS Customs",
       police: "",
       ems: "",
       mc: "Loyal Bloodline MC, Vice President",
@@ -120,7 +120,7 @@ window.CREATORS = [
       ems: "",
       mc: "Loyal Bloodline MC, Member and soon-to-be First Lady",
       gang: "",
-      hangout: "Wednesdays",
+      hangout: "",
       alsoPlays: [ ["Margo Blake", "real estate"], ["Scarlet Rae Delacroix", "police"] ],
 
       handle: "mjheart",
@@ -138,6 +138,7 @@ window.CREATORS = [
 
     // Still needs pictures: add characterImage and creatorImage when they come in
     {
+      title: "Developer",
       character: 'Vincent "Vinnie" DeMarco',
       initials: "V",
       creatorInitials: "?",
@@ -157,7 +158,7 @@ window.CREATORS = [
       bio: "Aye YO! I'm User_Unknown, a guy in his 20s who always wanted to make YouTube content and stream on Twitch. I'm an avid storyteller. I've been playing D&D and DMing for over 10 years, and I write short stories, screenplays and songs too. These days it's mostly GTA RP, simulation games and horror, with some NBA 2K, Marvel Rivals and League of Legends now and again!",
       schedule: "",
       gold: false,
-      nameColor: "#2fe0c8",
+      outline: "#ff2a2a",
       links: [ ["Twitch", "https://www.twitch.tv/iamuser_unknown"] ]
     },
 
@@ -249,4 +250,42 @@ window.GROUPS = [
       image: "images/groups/loyal-bloodline.jpg",
       text: "Loyalty over everything. The Loyal Bloodline rides in black and gold, and blood makes you related, but loyalty makes you family."
     },
+
+    // small: true makes the smaller cards. badge = the little label on the picture.
+    {
+      name: "Cloud City Police Department",
+      type: "Police",
+      image: "images/groups/police.jpg",
+      text: "Chases, investigations and hard choices. Good crime stories need good cops.",
+      badge: "Hiring",
+      small: true
+    },
+    {
+      name: "Cloud City EMS",
+      type: "EMS",
+      image: "images/groups/ems.svg",
+      text: "First on the scene when it all goes wrong. The city can't run without them.",
+      badge: "Hiring",
+      small: true
+    },
+    {
+      name: "Order of the Crow MC",
+      type: "Motorcycle club",
+      image: "images/groups/order-of-the-crow.webp",
+      fit: true,
+      text: "The Crows just landed in Grapeseed, and they're new to the city.",
+      badge: "New",
+      small: true
+    },
 ];
+
+// The "we're hiring" banner under the groups. Delete this whole block to take it down.
+window.HIRING = {
+  image: "images/groups/police-hiring.jpg",
+  heading: "We need more cops and EMS",
+  text: "Tired of running from the sirens? Get behind them. The city is looking for police and EMS right now.",
+  links: [
+    ["Apply for police", "https://discord.com/channels/1540323062736486442/1540423494909567136"],
+    ["Open a ticket for EMS", "https://discord.com/channels/1540323062736486442/1540423871927287909"]
+  ]
+};

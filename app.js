@@ -114,8 +114,13 @@
         const line = [c.mc, c.gang, c.police, c.ems].find(v => v && v.startsWith(x.name));
         return line === undefined ? '' : `<li><a href="#${esc(slug(c.handle))}"><strong>${esc(c.character)}</strong><span>${esc(line.slice(x.name.length).replace(/^,\s*/, ''))}</span></a></li>`;
       }).join('');
-      return `<article class="group">${x.image ? `<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">` : ''}<div class="groupbody"><span class="grouptype">${esc(x.type)}</span><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p>${crew ? `<ul class="crew">${crew}</ul>` : ''}</div></article>`;
+      return `<article class="group${x.small ? ' small' : ''}"><div class="grouppic${x.fit ? ' fit' : ''}"><img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">${x.badge ? `<span class="groupbadge">${esc(x.badge)}</span>` : ''}</div><div class="groupbody"><span class="grouptype">${esc(x.type)}</span><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p>${crew ? `<ul class="crew">${crew}</ul>` : ''}</div></article>`;
     }).join('');
+    const h = window.HIRING;
+    if (h) {
+      $('hiring').hidden = false;
+      $('hiring').innerHTML = `<img src="${esc(h.image)}" alt="Cloud City Police Department, now accepting applications" loading="lazy"><div><h3>${esc(h.heading)}</h3><p>${esc(h.text)}</p><div class="hirelinks">${h.links.map(([label, url]) => `<a class="cta" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')}</div></div>`;
+    }
   }
 
   // The slideshow. Stays hidden until creators.js has pictures for it.
