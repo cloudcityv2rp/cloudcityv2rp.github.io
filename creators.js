@@ -264,7 +264,7 @@ window.GROUPS = [
       name: "Cloud City EMS",
       type: "EMS",
       image: "images/groups/ems.svg",
-      text: "First on the scene when it all goes wrong. The city can't run without them.",
+      text: "First on the scene when it all goes wrong. The city can't run without them. Apply in the city.",
       badge: "Hiring",
       small: true
     },
@@ -283,9 +283,8 @@ window.GROUPS = [
 window.HIRING = {
   image: "images/groups/police-hiring.jpg",
   heading: "We need more cops and EMS",
-  text: "Tired of running from the sirens? Get behind them. The city is looking for police and EMS right now.",
+  text: "Tired of running from the sirens? Get behind them. Police apply in our Discord. EMS applies in the city.",
   links: [
-    ["Apply for police", "https://discord.com/channels/1540323062736486442/1540423494909567136"],
-    ["Open a ticket for EMS", "https://discord.com/channels/1540323062736486442/1540423871927287909"]
+    ["Apply for police", "https://discord.com/channels/1540323062736486442/1540423494909567136"]
   ]
 };
