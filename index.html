@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="wrap">
@@ -37,6 +37,27 @@
   <section aria-labelledby="roster">
     <h2 id="roster" class="hint" style="text-align:left;margin:0 0 16px">The Roster</h2>
     <div class="grid" id="grid"></div>
+  </section>
+  <section class="show" id="show" aria-labelledby="showTitle" hidden>
+    <div class="showhead">
+      <h2 id="showTitle"></h2>
+      <p id="showText"></p>
+    </div>
+    <div class="stage" id="stage">
+      <button type="button" class="nav prev" id="back" aria-label="Previous picture">‹</button>
+      <button type="button" class="nav next" id="forward" aria-label="Next picture">›</button>
+    </div>
+    <div class="showfoot">
+      <div class="bars" id="bars"></div>
+      <button type="button" class="flip" id="pause">Pause</button>
+    </div>
+    <p class="showcta">Don't just hear about the next one. <a href="#apply">Apply to be a creator</a></p>
+  </section>
+  <section class="groups" id="groups" aria-labelledby="groupsTitle" hidden>
+    <h2 id="groupsTitle">Who runs the city</h2>
+    <p class="groupsub">The MCs, gangs and groups making noise in Cloud City.</p>
+    <div id="groupList" class="grouplist"></div>
+    <p class="groupmore">Want to start your own? Head to #gang-applications in our Discord.</p>
   </section>
   </main>
   <section class="join" id="apply" aria-labelledby="applyTitle">

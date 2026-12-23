@@ -24,19 +24,19 @@
         <div class="backfoot"><div class="links"><a href="#apply">How to apply</a></div>${flip('Flip back', 'Flip open slot ' + (i + 1) + ' back')}</div>
       </div></div></article>`;
     const tier = (c.gold ? '★ ' : '') + esc(c.title || 'Creator');
-    const letters = esc(slug(c.handle).slice(0, 2).toUpperCase() || '?');
+    const letters = esc(c.creatorInitials || slug(c.handle).slice(0, 2).toUpperCase() || '?');
     const pics = [].concat(c.characterImage || []);
     const art = pics.length
       ? pics.map((p, n) => `<img src="${esc(p)}" alt="${esc(c.character)}${pics.length > 1 ? ', picture ' + (n + 1) : ''}"${n ? ' hidden' : ''}>`).join('') +
         (pics.length > 1 ? `<button type="button" class="nav prev" data-step="-1" aria-label="Previous picture">‹</button><button type="button" class="nav next" data-step="1" aria-label="Next picture">›</button><span class="dots" aria-hidden="true">${pics.map((_, n) => `<i${n ? '' : ' class="on"'}></i>`).join('')}</span>` : '')
-      : `<span class="mono">${esc((c.character || c.handle).split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase())}</span><span class="stripe"></span>`;
+      : `<span class="mono">${esc(c.initials || (c.character || c.handle).split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase())}</span><span class="stripe"></span>`;
     const text = t => Array.isArray(t) ? `<p>${esc(t[0])}</p><ul>${t.slice(1).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(t)}</p>`;
     const both = c.bio && c.story;
     const face = c.creatorImage ? `<img src="${esc(c.creatorImage)}" alt="${esc(c.handle)}">` : `<span>${letters}</span>`;
     const links = (c.links || []).map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('');
     const also = (c.alsoPlays || []).map(([name, job]) => job ? `${name} (${job})` : name).join(', ');
     const who = c.character || c.handle;
-    return `<article class="card${c.gold ? ' rare' : ''}" id="${esc(slug(c.handle))}"><div class="inner">
+    return `<article class="card${c.gold ? ' rare' : ''}${c.outline ? ' outlined' : ''}${c.nameColor ? ' named' : ''}" id="${esc(slug(c.handle))}" style="${c.outline ? '--outline:' + esc(c.outline) + ';' : ''}${c.nameColor ? '--name:' + esc(c.nameColor) : ''}"><div class="inner">
       <div class="face front">${top(tier)}
         <div class="portrait">${art}</div>
         <div class="nameplate"><h3 class="handle" style="margin:0">${esc(who)}</h3><div class="char">${esc([c.job, c.police, c.ems, c.mc, c.gang].filter(Boolean).join(' · '))}</div></div>
@@ -104,4 +104,55 @@
   }
   addEventListener('hashchange', openFromLink);
   openFromLink();
+
+  // MCs, gangs and groups, with members pulled from the cards
+  const groups = window.GROUPS || [];
+  if (groups.length) {
+    $('groups').hidden = false;
+    $('groupList').innerHTML = groups.map(x => {
+      const crew = people.map(c => {
+        const line = [c.mc, c.gang, c.police, c.ems].find(v => v && v.startsWith(x.name));
+        return line === undefined ? '' : `<li><a href="#${esc(slug(c.handle))}"><strong>${esc(c.character)}</strong><span>${esc(line.slice(x.name.length).replace(/^,\s*/, ''))}</span></a></li>`;
+      }).join('');
+      return `<article class="group">${x.image ? `<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">` : ''}<div class="groupbody"><span class="grouptype">${esc(x.type)}</span><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p>${crew ? `<ul class="crew">${crew}</ul>` : ''}</div></article>`;
+    }).join('');
+  }
+
+  // The slideshow. Stays hidden until creators.js has pictures for it.
+  const show = window.SLIDESHOW || {}, slides = show.slides || [];
+  if (slides.length) {
+    const box = $('show'), stage = $('stage');
+    box.hidden = false;
+    $('showTitle').textContent = show.heading || '';
+    $('showText').textContent = show.text || '';
+    stage.insertAdjacentHTML('afterbegin', slides.map((x, n) => `<figure class="slide"${n ? ' inert' : ''}><div class="blur" style="background-image:url('${esc(x.image)}')"></div><img src="${esc(x.image)}" alt="${esc(x.caption || 'Cloud City creators')}"${n > 1 ? ' loading="lazy"' : ''}>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>`).join(''));
+    $('bars').innerHTML = slides.map((_, n) => `<button type="button" class="bar" aria-label="Picture ${n + 1} of ${slides.length}"><i></i></button>`).join('');
+    const all = [...stage.querySelectorAll('.slide')], bars = [...$('bars').children], pause = $('pause');
+    let at = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, timer;
+    const go = n => {
+      at = (n + all.length) % all.length;
+      all.forEach((f, k) => { f.classList.toggle('on', k === at); f.inert = k !== at; });
+      bars.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < at); b.toggleAttribute('aria-current', k === at); });
+      void bars[at].offsetWidth;
+      bars[at].classList.add('on');
+      run();
+    };
+    const run = () => {
+      clearTimeout(timer);
+      const live = playing && seen && !document.hidden;
+      box.classList.toggle('playing', live);
+      pause.textContent = playing ? 'Pause' : 'Play';
+      if (live && all.length > 1) timer = setTimeout(() => go(at + 1), 5000);
+    };
+    bars.forEach((b, n) => b.addEventListener('click', () => go(n)));
+    $('back').addEventListener('click', () => go(at - 1));
+    $('forward').addEventListener('click', () => go(at + 1));
+    pause.addEventListener('click', () => { playing = !playing; playing ? go(at) : run(); });
+    let startX = null;
+    stage.addEventListener('pointerdown', e => { startX = e.clientX; });
+    stage.addEventListener('pointerup', e => { if (startX !== null && Math.abs(e.clientX - startX) > 45) go(at + (e.clientX < startX ? 1 : -1)); startX = null; });
+    document.addEventListener('visibilitychange', () => document.hidden ? run() : go(at));
+    new IntersectionObserver(([x]) => { if (x.isIntersecting !== seen) { seen = x.isIntersecting; seen ? go(at) : run(); } }, {threshold: .25}).observe(stage);
+    go(0);
+  }
 })();
