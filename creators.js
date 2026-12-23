@@ -146,11 +146,11 @@ window.CREATORS = [
       job: "",
       police: "",
       ems: "",
-      mc: "Loyal Bloodline MC, Prospect",
+      mc: "Loyal Bloodline MC",
       gang: "",
       hangout: "",
       alsoPlays: [],
-      story: "“Family takes care of family.” Vinnie grew up behind the bar at Salieri's and could drive anything with an engine by sixteen. Then his father packed his bags and sent him to Bishop and the Loyal Bloodline, where he found something he never knew he was missing: brotherhood. Now he's a 19-year-old prospect and a laid-back smartass who's loyal to a fault. He doesn't need a fancy title. He just wants to earn his patch.",
+      story: "“Family takes care of family.” Vinnie grew up behind the bar at Salieri's and could drive anything with an engine by sixteen. Then his father packed his bags and sent him to Bishop and the Loyal Bloodline, where he found something he never knew he was missing: brotherhood. Now he's 19, a laid-back smartass who's loyal to a fault, and he loves his brothers, his motorcycles, and the black and gold on his back.",
 
       handle: "iamuser_unknown",
       creatorName: "User_Unknown",
