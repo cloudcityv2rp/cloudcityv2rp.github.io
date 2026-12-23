@@ -88,6 +88,7 @@ window.CREATORS = [
     },
 
     {
+      title: "Community Manager",
       character: "Allie Darling",
       characterImage: "images/mjheart-character.jpg",
       job: "Owner of Wednesdays",
